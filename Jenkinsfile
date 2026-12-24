@@ -33,6 +33,9 @@ pipeline {
 
                     echo "Docker version:"
                     docker --version
+
+                    echo "Docker containers:"
+                    docker ps
                 '''
             }
         }
