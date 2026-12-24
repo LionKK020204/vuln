@@ -2,28 +2,39 @@ pipeline {
     agent any
 
     stages {
-        stage('Build') {
+        stage('Environment') {
             steps {
-                echo 'Building application...'
+                echo 'Checking Jenkins environment...'
+
+                sh '''
+                    echo "Current user:"
+                    whoami
+
+                    echo "Current directory:"
+                    pwd
+
+                    echo "Linux information:"
+                    uname -a
+
+                    echo "Files:"
+                    ls -la
+                '''
             }
         }
 
-        stage('Test') {
+        stage('System Information') {
             steps {
-                echo 'Testing application...'
-            }
-        }
+                sh '''
+                    echo "Java version:"
+                    java -version
 
-        stage('Deploy') {
-            steps {
-                echo 'Deploying application...'
-            }
-        }
-        stage('Webhook test'){
-            steps{
-                echo 'Webhook triggered successfully!'
+                    echo "Git version:"
+                    git --version
+
+                    echo "Docker version:"
+                    docker --version
+                '''
             }
         }
     }
 }
-
