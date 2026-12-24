@@ -65,5 +65,25 @@ pipeline {
                 '''
             }
         }
+        stage('Check Django Configuration') {
+            steps {
+                sh '''
+                    echo "Checking Django imports..."
+
+                    grep -R "^import\\|^from" \
+                        student_site_vuln vulnapp \
+                        --include="*.py"
+
+                    echo "Checking Django settings..."
+
+                    grep -n "INSTALLED_APPS\\|DATABASES\\|DEBUG\\|SECRET_KEY" \
+                        student_site_vuln/settings.py
+    
+                    echo "Checking manage.py..."
+
+                    cat manage.py
+                '''
+            }
+        }
     }
 }
