@@ -85,5 +85,21 @@ pipeline {
                 '''
             }
         }
+        stage('Inspect Django Settings') {
+            steps {
+                sh '''
+                    echo "===== Django settings ====="
+
+                    sed -E "s/^SECRET_KEY.*/SECRET_KEY = '<hidden>'/" \
+                        student_site_vuln/settings.py
+
+                    echo "===== README ====="
+                    cat README.md
+
+                    echo "===== Django tests ====="
+                    cat vulnapp/tests.py
+                '''
+            }
+        }
     }
 }
