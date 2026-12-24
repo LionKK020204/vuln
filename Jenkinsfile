@@ -49,5 +49,21 @@ pipeline {
                 '''
             }
         }
+        stage('Check Dependencies') {
+            steps {
+                sh '''
+                    echo "Checking dependency files..."
+                    find . -maxdepth 3 -type f \\( \
+                        -name "requirements.txt" -o \
+                        -name "pyproject.toml" -o \
+                        -name "Pipfile" -o \
+                        -name "Dockerfile" \
+                    \\) -print
+
+                    echo "Python version:"
+                    python3 --version
+                '''
+            }
+        }
     }
 }
