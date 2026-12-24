@@ -134,5 +134,13 @@ pipeline {
                 '''
             }
         }
+        
+        stage('Docker Build') {
+            steps {
+                sh '''
+                    docker build -t vuln-django:latest .
+            '''
+            }
+        }
     }
 }
