@@ -101,5 +101,38 @@ pipeline {
                 '''
             }
         }
+        stage('Install Dependencies') {
+            steps {
+                sh '''
+                    echo "Python version:"
+                    python3 --version
+
+                    echo "Creating virtual environment..."
+                    python3 -m venv .venv
+
+                    echo "Installing dependencies..."
+                    .venv/bin/python -m pip install -r requirements.txt
+
+                    echo "Installed packages:"
+                    .venv/bin/python -m pip list
+                '''
+            }
+        }
+        
+        stage('Django System Check') {
+            steps {
+                sh '''
+                    .venv/bin/python manage.py check
+                '''
+            }
+        }
+
+        stage('Django Tests') {
+            steps {
+                sh '''
+                    .venv/bin/python manage.py test
+                '''
+            }
+        }
     }
 }
