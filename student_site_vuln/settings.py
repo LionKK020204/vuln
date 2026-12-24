@@ -59,18 +59,12 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'student_site_vuln.wsgi.application'
 
-# ---- Your SQL Server config (you already provided) ----
+# ---- Your SQLite config (you already provided) ----
 DATABASES = {
     'default': {
-        'ENGINE': 'mssql',
-        'NAME': 'secureblogdb',
-        'HOST': r'LIONKK\SEVER2024',
-        'PORT': '',
-        'OPTIONS': {
-            'driver': 'ODBC Driver 17 for SQL Server',
-            'trusted_connection': 'yes',
-        },
-    },
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
 }
 
 # Static files
