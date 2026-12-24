@@ -19,7 +19,11 @@ pipeline {
                 echo 'Deploying application...'
             }
         }
+        stage('Webhook test'){
+            steps{
+                echo 'Webhook triggered successfully!'
+            }
+        }
     }
-    echo 'Webhook triggered successfully!'
 }
 
