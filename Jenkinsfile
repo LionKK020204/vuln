@@ -165,6 +165,36 @@ pipeline {
                 '''
             }
         }
-
+        
+        stage('Docker Push') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-credentials',
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+        
+                        echo "$DOCKER_TOKEN" | docker login \
+                            -u "$DOCKER_USER" --password-stdin
+        
+                        docker tag vuln-django:latest \
+                            lionkk020204/vuln-django:latest
+        
+                        docker tag vuln-django:latest \
+                            lionkk020204/vuln-django:build-${BUILD_NUMBER}
+        
+                        docker push lionkk020204/vuln-django:latest
+        
+                        docker push lionkk020204/vuln-django:build-${BUILD_NUMBER}
+        
+                        docker logout
+                    '''
+                }
+            }
+        }
     }
 }
