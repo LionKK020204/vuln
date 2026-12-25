@@ -191,7 +191,9 @@ pipeline {
                         --name vuln-django-app \
                         --restart unless-stopped \
                         -p 127.0.0.1:8000:8000 \
-                        "$IMAGE"
+                        -v vuln-django-data:/app/data \
+                        -e DJANGO_DB_PATH=/app/data/db.sqlite3 \
+                        lionkk020204/vuln-django:build-${BUILD_NUMBER}
         
                     echo "Running migrations..."
                     docker exec vuln-django-app \
