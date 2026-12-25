@@ -146,29 +146,6 @@ pipeline {
         stage('Docker Deploy') {
             steps {
                 sh '''
-                    echo "Removing old container..."
-                    docker rm -f vuln-django-app || true
-
-                    echo "Starting new container..."
-                    docker run -d \
-                        --name vuln-django-app \
-                        --restart unless-stopped \
-                        -p 127.0.0.1:8000:8000 \
-                        vuln-django:latest
-
-                    echo "Running database migrations..."
-                    docker exec vuln-django-app \
-                        python manage.py migrate
-        
-                    echo "Checking container..."
-                    docker ps
-                '''
-            }
-        }
-        
-        stage('Docker Deploy') {
-            steps {
-                sh '''
                     IMAGE="lionkk020204/vuln-django:build-${BUILD_NUMBER}"
         
                     echo "Pulling image from Docker Hub..."
