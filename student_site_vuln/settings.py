@@ -61,16 +61,16 @@ TEMPLATES = [
 WSGI_APPLICATION = 'student_site_vuln.wsgi.application'
 
 # ---- Your SQLite config (you already provided) ----
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': os.environ.get(
             'DJANGO_DB_PATH',
-            BASE_DIR / 'db.sqlite3'
+            BASE_DIR / 'data' / 'db.sqlite3'
         ),
     }
 }
-
 # Static files
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'vulnapp' / 'static']
