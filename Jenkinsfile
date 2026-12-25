@@ -186,18 +186,20 @@ pipeline {
                     echo "Removing old container..."
                     docker rm -f vuln-django-app || true
         
-                    echo "Starting new container..."
+                    echo "Starting new container with persistent volume..."
                     docker run -d \
                         --name vuln-django-app \
                         --restart unless-stopped \
                         -p 127.0.0.1:8000:8000 \
                         -v vuln-django-data:/app/data \
                         -e DJANGO_DB_PATH=/app/data/db.sqlite3 \
-                        lionkk020204/vuln-django:build-${BUILD_NUMBER}
+                        "$IMAGE"
         
                     echo "Running migrations..."
-                    docker exec vuln-django-app \
-                        python manage.py migrate
+                    docker exec vuln-django-app python manage.py migrate
+        
+                    echo "Checking database..."
+                    docker exec vuln-django-app ls -lh /app/data/db.sqlite3
         
                     echo "Checking container..."
                     docker ps
